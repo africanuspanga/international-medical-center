@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import type { HeroCard, Site } from "@/lib/cms/content";
 
 function Headline({ title, highlight }: { title: string; highlight: string }) {
@@ -24,15 +24,15 @@ function Card({ card, priority, className = "" }: { card: HeroCard; priority?: b
         fill
         priority={priority}
         sizes="(min-width: 1024px) 22vw, 60vw"
-        className="object-cover transition duration-700 group-hover:scale-[1.04]"
+        className="object-cover"
       />
-      <span className="absolute inset-x-3 bottom-3 rounded-2xl bg-white/90 px-4 py-3 backdrop-blur-md">
+      <span className="absolute inset-x-0 bottom-0 border-t border-line bg-white px-4 py-3">
         <span className="block text-sm font-semibold text-navy-900">{card.title}</span>
         {card.caption && <span className="mt-0.5 block text-xs text-muted">{card.caption}</span>}
       </span>
     </>
   );
-  const cls = `group relative block aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-navy-100 ${className}`;
+  const cls = `group relative block aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-navy-50 ${className}`;
   return card.href ? (
     <Link href={card.href} className={cls}>
       {body}
@@ -55,18 +55,14 @@ export function Hero({ site, cards, testCount, clinicCount }: { site: Site; card
   ];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white via-white to-navy-50/70">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-sky-tint blur-3xl" />
+    <section className="relative overflow-hidden border-b border-line bg-white">
       <div className="container-x relative grid items-center gap-12 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-16">
         <div className="animate-fade-up">
           {site.hero.badge && (
-            <p className="inline-flex items-center gap-2 rounded-xl bg-sky-tint px-3.5 py-2 text-[0.8125rem] font-semibold text-navy-700">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              {site.hero.badge}
-            </p>
+            <p className="text-sm font-semibold text-brand-red">{site.hero.badge}</p>
           )}
-          <p className="mt-6 text-base font-medium text-muted">International Medical Center · Dar es Salaam</p>
-          <h1 className="mt-3 text-[2.6rem] font-semibold leading-[1.06] sm:text-6xl lg:text-[4.1rem]">
+          <p className="mt-2 text-sm text-muted">International Medical Center · Tropical Center, Dar es Salaam</p>
+          <h1 className="mt-6 text-[2.6rem] font-semibold leading-[1.06] sm:text-6xl lg:text-[4.1rem]">
             <Headline title={site.hero.title} highlight={site.hero.highlight} />
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{site.hero.text}</p>
@@ -76,7 +72,7 @@ export function Hero({ site, cards, testCount, clinicCount }: { site: Site; card
               Book an appointment
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <a href={site.phoneHref} className="btn-soft min-h-13 px-6">
+            <a href={site.phoneHref} className="btn-outline min-h-13 px-6 tabular-nums">
               <Phone className="h-4 w-4" aria-hidden="true" />
               {site.phone}
             </a>
@@ -87,7 +83,7 @@ export function Hero({ site, cards, testCount, clinicCount }: { site: Site; card
             {stats.map((s) => (
               <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="text-3xl font-semibold tracking-tight text-navy-900">{s.value}</dd>
+                <dd className="text-3xl font-semibold tabular-nums tracking-tight text-navy-900">{s.value}</dd>
                 <dd className="mt-1 text-[0.8125rem] leading-snug text-muted">{s.label}</dd>
               </div>
             ))}
@@ -95,7 +91,7 @@ export function Hero({ site, cards, testCount, clinicCount }: { site: Site; card
         </div>
 
         {/* Desktop: two vertical columns scrolling in opposite directions */}
-        <div className="relative hidden h-[40rem] overflow-hidden rounded-[2.25rem] mask-fade-y lg:block" aria-label="Inside International Medical Center">
+        <div className="relative hidden h-[40rem] overflow-hidden mask-fade-y lg:block" aria-label="Inside International Medical Center">
           <div className="grid h-full grid-cols-2 gap-4">
             <div className="animate-marquee-y pause-on-hover [--marquee-duration:46s]">
               {[...a, ...a].map((card, i) => (

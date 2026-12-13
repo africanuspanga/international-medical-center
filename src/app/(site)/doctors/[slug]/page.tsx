@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Award, BriefcaseMedical, CalendarCheck, Check, Languages, Phone } from "lucide-react";
+import { Award, BriefcaseMedical, Check, Languages, Phone } from "lucide-react";
 import { RichText } from "@/components/cms/RichText";
 import { CtaBand } from "@/components/site/cta-band";
 import { DoctorAvatar } from "@/components/site/doctor-avatar";
@@ -68,11 +68,11 @@ async function DoctorPageContent({ params }: Props) {
         eyebrow={clinic?.shortName}
         title={doctor.name}
         text={doctor.title}
-        aside={<DoctorAvatar doctor={doctor} priority sizes="(min-width: 1024px) 36vw, 100vw" className="group aspect-[4/3.4] rounded-[2rem] shadow-[var(--shadow-lift)] lg:aspect-square lg:max-h-[30rem] lg:justify-self-end lg:w-full" />}
+        aside={<DoctorAvatar doctor={doctor} priority sizes="(min-width: 1024px) 36vw, 100vw" className="group aspect-[4/3.4] rounded-3xl border border-line lg:aspect-square lg:max-h-[30rem] lg:justify-self-end lg:w-full" />}
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href={bookHref} className="btn-red min-h-13 px-7">
-            <CalendarCheck className="h-4 w-4" aria-hidden="true" /> Book with {shortName}
+            Book with {shortName}
           </Link>
           <a href={site.phoneHref} className="btn-soft min-h-13 px-6">
             <Phone className="h-4 w-4" aria-hidden="true" /> {site.phone}
@@ -94,12 +94,10 @@ async function DoctorPageContent({ params }: Props) {
           {doctor.highlights.length > 0 && (
             <section aria-labelledby="areas" className="mt-12">
               <h2 id="areas" className="text-2xl font-semibold">Areas of expertise</h2>
-              <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              <ul className="mt-6 grid border-t border-line sm:grid-cols-2 sm:gap-x-8">
                 {doctor.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-3 rounded-2xl bg-surface px-4 py-3.5 text-[0.9375rem] text-navy-900">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy-800 text-white">
-                      <Check className="h-3 w-3" aria-hidden="true" strokeWidth={3} />
-                    </span>
+                  <li key={h} className="flex items-start gap-3 border-b border-line py-3.5 text-[0.9375rem] text-navy-900">
+                    <Check className="mt-0.5 h-[18px] w-[18px] shrink-0 text-navy-400" aria-hidden="true" strokeWidth={1.5} />
                     {h}
                   </li>
                 ))}
@@ -109,10 +107,9 @@ async function DoctorPageContent({ params }: Props) {
           {doctor.credentials.length > 0 && (
             <section aria-labelledby="creds" className="mt-12">
               <h2 id="creds" className="text-2xl font-semibold">Qualifications & memberships</h2>
-              <ol className="mt-6 space-y-0 border-l-2 border-navy-100 pl-6">
+              <ol className="mt-6 border-t border-line">
                 {doctor.credentials.map((c) => (
-                  <li key={c} className="relative pb-5 leading-relaxed text-navy-800 last:pb-0">
-                    <span className="absolute -left-[1.95rem] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-brand-red" aria-hidden="true" />
+                  <li key={c} className="border-b border-line py-3.5 leading-relaxed text-navy-800">
                     {c}
                   </li>
                 ))}
@@ -126,9 +123,7 @@ async function DoctorPageContent({ params }: Props) {
             <dl className="space-y-4">
               {facts.map((f) => (
                 <div key={f.label} className="flex gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-tint text-navy-700">
-                    <f.icon className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />
-                  </span>
+                  <f.icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-navy-400" strokeWidth={1.5} aria-hidden="true" />
                   <div>
                     <dt className="text-xs font-medium text-muted">{f.label}</dt>
                     <dd className="text-sm font-semibold leading-snug text-navy-900">{f.value}</dd>
@@ -137,7 +132,7 @@ async function DoctorPageContent({ params }: Props) {
               ))}
             </dl>
             <Link href={bookHref} className="btn-red mt-6 w-full">
-              <CalendarCheck className="h-4 w-4" aria-hidden="true" /> Request appointment
+              Request appointment
             </Link>
             <p className="mt-3 text-center text-xs text-muted">We’ll confirm your time by phone or WhatsApp.</p>
           </div>

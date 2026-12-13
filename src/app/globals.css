@@ -89,10 +89,10 @@
     @apply py-16 sm:py-20 lg:py-28;
   }
   .btn-primary {
-    @apply btn bg-navy-800 text-white shadow-[0_8px_20px_-8px_rgb(36_48_102/0.6)] hover:bg-navy-900;
+    @apply btn bg-navy-800 text-white hover:bg-navy-900;
   }
   .btn-red {
-    @apply btn bg-brand-red text-white shadow-[0_8px_20px_-8px_rgb(208_44_50/0.55)] hover:bg-brand-red-dark;
+    @apply btn bg-brand-red text-white hover:bg-brand-red-dark;
   }
   .btn-soft {
     @apply btn bg-sky-tint text-navy-900 hover:bg-navy-100;
@@ -104,13 +104,13 @@
     @apply btn border border-white/25 bg-white/5 text-white hover:bg-white/15;
   }
   .card {
-    @apply rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-soft)];
+    @apply rounded-[var(--radius-card)] border border-line bg-white;
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-muted;
+    @apply inline-flex items-center gap-1.5 rounded-md bg-navy-50 px-2 py-1 text-xs font-medium text-navy-700;
   }
   .highlight {
-    @apply rounded-2xl bg-sky-tint px-2 [box-decoration-break:clone] [-webkit-box-decoration-break:clone];
+    @apply text-brand-red;
   }
   .input {
     @apply block min-h-12 w-full rounded-xl border border-line bg-white px-4 text-[0.9375rem] text-ink placeholder:text-navy-300 transition focus:border-navy-500 focus:outline-none focus:ring-4 focus:ring-navy-100;

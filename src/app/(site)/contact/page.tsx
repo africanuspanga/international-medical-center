@@ -39,11 +39,9 @@ export default async function ContactPage() {
               href={c.href}
               target={c.external ? "_blank" : undefined}
               rel={c.external ? "noopener noreferrer" : undefined}
-              className="card group flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
+              className="card group flex items-center gap-4 p-5 transition-colors hover:border-navy-300 hover:bg-navy-50/40"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-tint text-navy-700 transition group-hover:bg-navy-800 group-hover:text-white">
-                <c.icon className="h-5 w-5" aria-hidden="true" />
-              </span>
+              <c.icon className="h-5 w-5 shrink-0 text-navy-400" strokeWidth={1.5} aria-hidden="true" />
               <span className="min-w-0">
                 <span className="block text-sm text-muted">{c.title}</span>
                 <span className="block truncate font-semibold text-navy-900">{c.value}</span>

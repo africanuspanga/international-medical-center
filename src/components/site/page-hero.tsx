@@ -22,8 +22,7 @@ export function PageHero({
 }) {
   const all = [{ name: "Home", href: "/" }, ...crumbs];
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-navy-50/80 to-white">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-48 h-[30rem] w-[30rem] rounded-full bg-sky-tint blur-3xl" />
+    <section className="relative border-b border-line bg-surface">
       <div className={`container-x relative pb-12 pt-8 sm:pb-16 sm:pt-10 ${aside ? "grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center" : ""}`}>
         <div>
           <nav aria-label="Breadcrumb">

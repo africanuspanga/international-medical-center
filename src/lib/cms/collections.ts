@@ -15,7 +15,7 @@ export const SITE_ADMIN = {
 };
 
 /** Icons a clinic can use (rendered by components/site/clinic-icon.tsx). */
-export const CLINIC_ICONS = ["venus", "sparkles", "tooth", "bone", "microscope", "heart-pulse", "stomach", "stethoscope"];
+export const CLINIC_ICONS = ["venus", "droplets", "tooth", "bone", "microscope", "heart-pulse", "stomach", "stethoscope"];
 
 /** Clinic slugs offered when linking a doctor to a clinic. */
 export const CLINIC_SLUGS = [

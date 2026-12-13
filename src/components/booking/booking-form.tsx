@@ -184,9 +184,7 @@ export function BookingForm({
                           }`}
                         >
                           <input type="radio" name="clinic" value={c.slug} checked={active} onChange={() => set("clinic", c.slug)} className="sr-only" />
-                          <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${active ? "bg-navy-800 text-white" : "bg-sky-tint text-navy-700"}`}>
-                            <ClinicIcon name={c.icon} className="h-5 w-5" />
-                          </span>
+                          <ClinicIcon name={c.icon} className={`mt-0.5 h-5 w-5 shrink-0 ${active ? "text-navy-800" : "text-navy-400"}`} />
                           <span className="min-w-0 pr-6">
                             <span className="block font-semibold text-navy-900">{c.name}</span>
                             <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-muted">{c.tagline}</span>

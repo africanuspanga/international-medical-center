@@ -11,7 +11,7 @@ const DEFAULTS: Required<Classes> = {
   ul: "space-y-2.5 pl-1",
   ol: "list-decimal space-y-2 pl-6 text-navy-800/85 leading-relaxed",
   li: "flex items-start gap-3 text-navy-800/85 leading-relaxed before:mt-2.5 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-brand-red before:content-['']",
-  quote: "bg-sky-tint border-l-4 border-navy-700 rounded-r-2xl p-5 mt-8 text-navy-800 leading-relaxed font-medium",
+  quote: "border-l-2 border-navy-700 pl-5 py-1 mt-8 text-navy-800 leading-relaxed font-medium",
   img: "my-6 w-full rounded-3xl",
   a: "text-navy-800 font-semibold underline underline-offset-4 hover:text-brand-red",
 };

@@ -23,8 +23,8 @@ export default async function ClinicsPage() {
       />
       <section className="pb-8 pt-4">
         <div className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {clinics.map((c) => (
-            <ClinicCard key={c.slug} clinic={c} />
+          {clinics.map((c, i) => (
+            <ClinicCard key={c.slug} clinic={c} index={i} />
           ))}
         </div>
       </section>

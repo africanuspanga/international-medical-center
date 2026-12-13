@@ -98,7 +98,7 @@ export const CLINICS: ClinicSeed[] = [
     slug: "dermatology-aesthetics",
     name: "Dermatology & Aesthetics Clinic",
     short_name: "Dermatology & Aesthetics",
-    icon: "sparkles",
+    icon: "droplets",
     tagline: "Clinical treatment for complex skin conditions, plus modern injectable, laser and body-contouring procedures.",
     summary:
       "Targeted clinical treatment for complex skin conditions, paired with modern aesthetic, injectable, laser and body-contouring procedures.",

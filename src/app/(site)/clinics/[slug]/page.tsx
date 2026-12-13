@@ -3,9 +3,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarCheck, Check, Clock, MessageCircle, Phone } from "lucide-react";
+import { Check, Clock, MessageCircle, Phone } from "lucide-react";
 import { RichText } from "@/components/cms/RichText";
-import { ClinicIcon } from "@/components/site/clinic-icon";
 import { CtaBand } from "@/components/site/cta-band";
 import { DoctorCard } from "@/components/site/doctor-card";
 import { JsonLd } from "@/components/site/json-ld";
@@ -82,28 +81,17 @@ async function ClinicPageContent({ params }: Props) {
         text={clinic.tagline}
         aside={
           image ? (
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-navy-100 shadow-[var(--shadow-lift)]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-navy-100">
               <Image src={image} alt={`${clinic.name} at ${SITE_NAME}`} fill priority sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
             </div>
-          ) : (
-            <div className="relative hidden aspect-[4/3] items-center justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy-800 to-navy-950 lg:flex" aria-hidden="true">
-              <svg className="absolute inset-0 h-full w-full text-white/[0.06]" viewBox="0 0 400 300" fill="none">
-                {[60, 100, 140, 180, 220].map((r) => (
-                  <circle key={r} cx="320" cy="250" r={r} stroke="currentColor" strokeWidth="1.5" />
-                ))}
-              </svg>
-              <span className="relative flex h-28 w-28 items-center justify-center rounded-[2rem] bg-white/10 text-white backdrop-blur">
-                <ClinicIcon name={clinic.icon} className="h-14 w-14" />
-              </span>
-            </div>
-          )
+          ) : null
         }
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href={`/book?clinic=${clinic.slug}`} className="btn-red min-h-13 px-7">
-            <CalendarCheck className="h-4 w-4" aria-hidden="true" /> {isLab ? "Book a test" : "Book an appointment"}
+            {isLab ? "Book a test" : "Book an appointment"}
           </Link>
-          <a href={phoneHref} className="btn-soft min-h-13 px-6">
+          <a href={phoneHref} className="btn-outline min-h-13 px-6 tabular-nums">
             <Phone className="h-4 w-4" aria-hidden="true" /> {phone}
           </a>
         </div>
@@ -121,12 +109,10 @@ async function ClinicPageContent({ params }: Props) {
               </div>
             )}
             {clinic.highlights.length > 0 && (
-              <ul className="mt-8 grid gap-2.5 sm:grid-cols-2">
+              <ul className="mt-8 grid border-t border-line sm:grid-cols-2 sm:gap-x-8">
                 {clinic.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-3 rounded-2xl bg-surface px-4 py-3.5 text-[0.9375rem] font-medium text-navy-900">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy-800 text-white">
-                      <Check className="h-3 w-3" aria-hidden="true" strokeWidth={3} />
-                    </span>
+                  <li key={h} className="flex items-start gap-3 border-b border-line py-3.5 text-[0.9375rem] text-navy-900">
+                    <Check className="mt-0.5 h-[18px] w-[18px] shrink-0 text-navy-400" aria-hidden="true" strokeWidth={1.5} />
                     {h}
                   </li>
                 ))}
@@ -200,14 +186,11 @@ async function ClinicPageContent({ params }: Props) {
         {/* Sidebar */}
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <div className="card p-6">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-tint text-navy-700">
-              <ClinicIcon name={clinic.icon} className="h-6 w-6" />
-            </span>
-            <h2 className="mt-5 text-lg font-semibold">{isLab ? "Book a test" : "Book a consultation"}</h2>
+            <h2 className="text-lg font-semibold">{isLab ? "Book a test" : "Book a consultation"}</h2>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">Pick a preferred time online. We’ll confirm by phone or WhatsApp.</p>
             <div className="mt-5 grid gap-2">
               <Link href={`/book?clinic=${clinic.slug}`} className="btn-red">
-                <CalendarCheck className="h-4 w-4" aria-hidden="true" /> Request appointment
+                Request appointment
               </Link>
               <a href={phoneHref} className="btn-outline">
                 <Phone className="h-4 w-4" aria-hidden="true" /> {phone}

@@ -117,17 +117,15 @@ export function HeaderNav({
             >
               <div className="card grid grid-cols-2 gap-1 p-3">
                 {clinics.map((c) => (
-                  <Link key={c.slug} href={`/clinics/${c.slug}`} className="group flex gap-3 rounded-2xl p-3 transition hover:bg-navy-50">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-tint text-navy-700 transition group-hover:bg-white">
-                      <ClinicIcon name={c.icon} className="h-5 w-5" />
-                    </span>
+                  <Link key={c.slug} href={`/clinics/${c.slug}`} className="group flex gap-3 rounded-xl p-3 transition-colors hover:bg-navy-50">
+                    <ClinicIcon name={c.icon} className="mt-0.5 h-5 w-5 shrink-0 text-navy-400 transition-colors group-hover:text-navy-800" />
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold text-navy-900">{c.name}</span>
                       <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-muted">{c.tagline}</span>
                     </span>
                   </Link>
                 ))}
-                <Link href="/clinics" className="col-span-2 mt-1 flex items-center justify-between rounded-2xl bg-navy-50 px-4 py-3 text-sm font-semibold text-navy-900 hover:bg-navy-100">
+                <Link href="/clinics" className="col-span-2 mt-1 flex items-center justify-between rounded-xl bg-navy-50 px-4 py-3 text-sm font-semibold text-navy-900 hover:bg-navy-100">
                   View all clinics & services
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -199,9 +197,7 @@ export function HeaderNav({
                 <div className="space-y-1 pb-2 pl-2">
                   {clinics.map((c) => (
                     <Link key={c.slug} href={`/clinics/${c.slug}`} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.9375rem] font-medium text-navy-800 hover:bg-navy-50">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-tint text-navy-700">
-                        <ClinicIcon name={c.icon} className="h-4.5 w-4.5" />
-                      </span>
+                      <ClinicIcon name={c.icon} className="h-[18px] w-[18px] text-navy-400" />
                       {c.name}
                     </Link>
                   ))}

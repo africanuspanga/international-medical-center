@@ -1,7 +1,7 @@
 export function PageSkeleton() {
   return (
     <div aria-hidden="true">
-      <section className="bg-gradient-to-b from-navy-50/80 to-white">
+      <section className="border-b border-line bg-surface">
         <div className="container-x grid gap-10 pb-16 pt-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
             <div className="h-4 w-48 animate-pulse rounded bg-navy-100" />
@@ -13,7 +13,7 @@ export function PageSkeleton() {
               <div className="h-13 w-40 animate-pulse rounded-full bg-navy-100" />
             </div>
           </div>
-          <div className="aspect-[4/3] animate-pulse rounded-[2rem] bg-navy-100" />
+          <div className="aspect-[4/3] animate-pulse rounded-3xl bg-navy-100" />
         </div>
       </section>
       <div className="container-x space-y-3 py-12">
