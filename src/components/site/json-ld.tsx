@@ -74,5 +74,24 @@ export async function organizationData() {
 }
 
 export async function OrganizationJsonLd() {
-  return <JsonLd data={await organizationData()} />;
+  return (
+    <>
+      <JsonLd data={await organizationData()} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": `${SITE_URL}/#website`,
+          url: SITE_URL,
+          name: SITE_NAME,
+          publisher: { "@id": `${SITE_URL}/#organization` },
+          potentialAction: {
+            "@type": "SearchAction",
+            target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/search?q={search_term_string}` },
+            "query-input": "required name=search_term_string",
+          },
+        }}
+      />
+    </>
+  );
 }

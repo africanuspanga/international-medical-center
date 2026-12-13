@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, CalendarCheck, ChevronDown, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { ClinicIcon } from "./clinic-icon";
+import { SiteSearch } from "@/components/search/site-search";
 
 type NavClinic = { slug: string; name: string; icon: string; tagline: string };
 
@@ -137,7 +138,7 @@ export function HeaderNav({
               key={l.href}
               href={l.href}
               aria-current={active(l.href) ? "page" : undefined}
-              className={`rounded-full px-4 py-2 text-[0.9375rem] font-medium transition hover:bg-navy-50 ${
+              className={`whitespace-nowrap rounded-full px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-navy-50 xl:px-4 ${
                 active(l.href) ? "text-navy-900" : "text-muted hover:text-navy-900"
               }`}
             >
@@ -147,14 +148,16 @@ export function HeaderNav({
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          <SiteSearch />
           <a href={phoneHref} className="btn-soft hidden min-h-11 px-5 text-sm xl:inline-flex">
             <Phone className="h-4 w-4" aria-hidden="true" />
             {phone}
           </a>
-          <Link href="/book" className="btn-red hidden min-h-11 px-5 text-sm sm:inline-flex">
+          <Link href="/book" className="btn-red hidden min-h-11 whitespace-nowrap px-5 text-sm sm:inline-flex">
             <CalendarCheck className="h-4 w-4" aria-hidden="true" />
             Book appointment
           </Link>
+          <SiteSearch variant="mobile" />
           <button
             type="button"
             onClick={() => setDrawer(true)}

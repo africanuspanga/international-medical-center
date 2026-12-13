@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import type { ServiceGroup } from "@/lib/seed";
 
@@ -10,6 +10,14 @@ export function LabSearch({ groups }: { groups: ServiceGroup[] }) {
   const [query, setQuery] = useState("");
   const [section, setSection] = useState("All");
   const q = norm(useDeferredValue(query));
+
+  // Site search links here as /lab-tests?q=…; read it after hydration so the
+  // full list stays in the prerendered HTML.
+  useEffect(() => {
+    const initial = new URLSearchParams(window.location.search).get("q");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL on mount
+    if (initial) setQuery(initial);
+  }, []);
 
   const sections = useMemo(() => ["All", ...Array.from(new Set(groups.map((g) => g.section?.trim()).filter(Boolean) as string[]))], [groups]);
 
@@ -35,7 +43,9 @@ export function LabSearch({ groups }: { groups: ServiceGroup[] }) {
           <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-navy-400" aria-hidden="true" />
           <input
             id="lab-q"
-            type="search"
+            type="text"
+            inputMode="search"
+            enterKeyHint="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search a test, e.g. HbA1c, thyroid, vitamin D…"
