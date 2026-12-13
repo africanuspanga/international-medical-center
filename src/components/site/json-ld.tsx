@@ -58,7 +58,7 @@ export async function organizationData() {
     availableService: clinics.flatMap((c) => c.highlights.slice(0, 5).map((h) => ({ "@type": "MedicalProcedure", name: h }))),
     department: clinics.map((c) => ({
       "@type": "MedicalClinic",
-      name: `${c.name} — ${site.name || SITE_NAME}`,
+      name: `${c.name}, ${site.name || SITE_NAME}`,
       url: absoluteUrl(`/clinics/${c.slug}`),
       medicalSpecialty: SPECIALTY[c.slug],
     })),

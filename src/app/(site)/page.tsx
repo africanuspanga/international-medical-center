@@ -71,7 +71,7 @@ export default async function HomePage() {
             id="clinics-title"
             eyebrow="Our clinics"
             title="Specialist care, all in one place"
-            text="From pregnancy and skin care to heart, joint and digestive health — supported by a comprehensive on-site laboratory."
+            text="From pregnancy and skin care to heart, joint and digestive health, with a laboratory in the same building."
             action={
               <Link href="/clinics" className="btn-outline">
                 All clinics & services <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -109,7 +109,7 @@ export default async function HomePage() {
             </div>
           </div>
           <div>
-            <SectionHeading eyebrow="Why International Medical Center" title="World-class medicine, delivered with care" />
+            <SectionHeading eyebrow="Why International Medical Center" title="Experienced specialists and a lab under one roof" />
             <div className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {values.map((v) => (
                 <div key={v.title} className="border-t border-navy-200 pt-5">
@@ -133,7 +133,7 @@ export default async function HomePage() {
               id="doctors-title"
               eyebrow="Our specialists"
               title="Meet the doctors"
-              text="Experienced consultants who take the time to listen, explain and plan your care with you."
+              text="Experienced consultants who explain your diagnosis and plan treatment with you."
               action={
                 <Link href="/doctors" className="btn-outline">
                   All doctors <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -188,8 +188,8 @@ export default async function HomePage() {
             <SectionHeading
               id="facility-title"
               eyebrow="Our center"
-              title="Modern, calm and easy to reach"
-              text="A purpose-built center at Tropical Center on New Bagamoyo Road, with modern equipment across every clinic."
+              title="Inside the center"
+              text="Reception, consultation rooms and equipment at Tropical Center on New Bagamoyo Road."
             />
             <div className="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] lg:grid-cols-4">
               {homePhotos.map((p, i) => (

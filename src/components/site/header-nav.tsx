@@ -93,8 +93,8 @@ export function HeaderNav({
       }`}
     >
       <div className="container-x flex h-[4.5rem] items-center gap-6 lg:h-20">
-        <Link href="/" className="shrink-0" aria-label="International Medical Center — home">
-          <Image src="/brand/icm-logo.svg" alt="International Medical Center — An American Healthcare Institution" width={2732} height={1000} priority className="h-11 w-auto lg:h-[3.25rem]" />
+        <Link href="/" className="shrink-0" aria-label="International Medical Center home">
+          <Image src="/brand/icm-logo.svg" alt="International Medical Center, An American Healthcare Institution" width={2732} height={1000} priority className="h-11 w-auto lg:h-[3.25rem]" />
         </Link>
 
         <nav aria-label="Main" className="ml-4 hidden items-center gap-1 lg:flex">

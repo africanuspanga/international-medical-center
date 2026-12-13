@@ -24,7 +24,7 @@ export async function Footer() {
     <footer className="bg-navy-950 text-navy-200">
       <div className="container-x grid gap-12 py-16 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:py-20">
         <div>
-          <Link href="/" aria-label="International Medical Center — home" className="inline-block">
+          <Link href="/" aria-label="International Medical Center home" className="inline-block">
             <Image src="/brand/icm-logo-reverse.svg" alt="International Medical Center" width={2732} height={1000} className="h-14 w-auto" />
           </Link>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-navy-300">

@@ -16,19 +16,19 @@ export const metadata: Metadata = {
 };
 
 const FAMILY = [
-  { name: "International Eye Hospital", text: "Comprehensive eye care, from routine exams to advanced eye surgery.", href: "https://www.internationaleyehospital.com" },
-  { name: "Hope IVF", text: "Fertility assessment and IVF treatment with compassionate, personalised care.", href: "https://www.hopeivf.co.tz" },
+  { name: "International Eye Hospital", text: "Eye tests, glasses and eye surgery, including cataract, glaucoma and retina care.", href: "https://www.internationaleyehospital.com" },
+  { name: "Hope IVF", text: "Fertility assessment, IVF, and egg and sperm freezing.", href: "https://www.hopeivf.co.tz" },
 ];
 
 export default async function AboutPage() {
   const [site, clinics, doctors, gallery] = await Promise.all([getSite(), getClinics(), getDoctors(), getGallery()]);
   const photos = gallery.slice(0, 8);
   const values = [
-    { title: "Safety first", text: "Rigorous hygiene, sterilisation and clinical protocols in every room." },
-    { title: "Specialist-led", text: "You see an experienced consultant, not a rotating team." },
-    { title: "Joined-up diagnostics", text: "On-site laboratory and imaging mean faster answers." },
+    { title: "Safety first", text: "Sterilised instruments and strict hygiene rules in every room." },
+    { title: "Specialist-led", text: "Each clinic is led by an experienced consultant." },
+    { title: "Lab and imaging on site", text: "Blood tests and scans are done in the same building, so results come back sooner." },
     { title: "Clear communication", text: "Consultations in English, Arabic, Russian and Turkish." },
-    { title: "Respect & privacy", text: "Unhurried, confidential care that puts you at ease." },
+    { title: "Respect & privacy", text: "Private consultation rooms and time for your questions." },
     { title: "International experience", text: "Doctors trained across Africa, the Middle East, Europe and Asia." },
   ];
 
@@ -55,7 +55,7 @@ export default async function AboutPage() {
             { v: clinics.length, l: "Specialist clinics" },
             { v: doctors.length, l: "International consultants" },
             { v: "4", l: "Consultation languages" },
-            { v: "1", l: "Roof — consultations, lab & imaging" },
+            { v: "1", l: "Building for consultations, lab and imaging" },
           ].map((s) => (
             <div key={s.l} className="px-2">
               <dt className="sr-only">{s.l}</dt>

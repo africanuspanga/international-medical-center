@@ -232,7 +232,7 @@ async function ClinicPageContent({ params }: Props) {
         data={{
           "@context": "https://schema.org",
           "@type": "MedicalClinic",
-          name: `${clinic.name} — ${SITE_NAME}`,
+          name: `${clinic.name}, ${SITE_NAME}`,
           url: absoluteUrl(`/clinics/${clinic.slug}`),
           description: clinic.summary || clinic.tagline,
           image: image ? absoluteUrl(image) : undefined,

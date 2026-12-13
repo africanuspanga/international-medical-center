@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const doctor = await getDoctor(slug);
   if (!doctor) return { title: "Doctor not found" };
-  const title = doctor.seoTitle || `${doctor.name} — ${doctor.title}`;
+  const title = doctor.seoTitle || `${doctor.name}, ${doctor.title}`;
   const description = doctor.seoDescription || doctor.summary || `${doctor.name}, ${doctor.title} at ${SITE_NAME}, Dar es Salaam.`;
   return {
     title,
@@ -68,13 +68,13 @@ async function DoctorPageContent({ params }: Props) {
         eyebrow={clinic?.shortName}
         title={doctor.name}
         text={doctor.title}
-        aside={<DoctorAvatar doctor={doctor} priority sizes="(min-width: 1024px) 36vw, 100vw" className="group aspect-[4/3.4] rounded-3xl border border-line lg:aspect-square lg:max-h-[30rem] lg:justify-self-end lg:w-full" />}
+        aside={doctor.image ? <DoctorAvatar doctor={doctor} priority sizes="(min-width: 1024px) 36vw, 100vw" className="group aspect-[4/3.4] rounded-3xl border border-line lg:aspect-square lg:max-h-[30rem] lg:justify-self-end lg:w-full" /> : undefined}
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href={bookHref} className="btn-red min-h-13 px-7">
             Book with {shortName}
           </Link>
-          <a href={site.phoneHref} className="btn-soft min-h-13 px-6">
+          <a href={site.phoneHref} className="btn-outline min-h-13 px-6 tabular-nums">
             <Phone className="h-4 w-4" aria-hidden="true" /> {site.phone}
           </a>
         </div>

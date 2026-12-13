@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: `${SITE_NAME} — Specialist Clinics in Dar es Salaam`,
+      default: `${SITE_NAME} | Specialist Clinics in Dar es Salaam`,
       template: `%s | ${SITE_NAME}`,
     },
     description: DEFAULT_DESCRIPTION,
@@ -42,11 +42,11 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       locale: "en_TZ",
       siteName: SITE_NAME,
-      title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+      title: `${SITE_NAME} | ${SITE_TAGLINE}`,
       description: DEFAULT_DESCRIPTION,
       url: "/",
     },
-    twitter: { card: "summary_large_image", title: `${SITE_NAME} — ${SITE_TAGLINE}`, description: DEFAULT_DESCRIPTION },
+    twitter: { card: "summary_large_image", title: `${SITE_NAME} | ${SITE_TAGLINE}`, description: DEFAULT_DESCRIPTION },
     robots: {
       index: true,
       follow: true,

@@ -20,7 +20,7 @@ function Card({ card, priority, className = "" }: { card: HeroCard; priority?: b
     <>
       <Image
         src={card.src}
-        alt={card.caption ? `${card.title} — ${card.caption}` : card.title}
+        alt={card.caption ? `${card.title}, ${card.caption}` : card.title}
         fill
         priority={priority}
         sizes="(min-width: 1024px) 22vw, 60vw"
@@ -77,7 +77,7 @@ export function Hero({ site, cards, testCount, clinicCount }: { site: Site; card
               {site.phone}
             </a>
           </div>
-          <p className="mt-4 text-sm text-muted">Prefer to talk? Call or WhatsApp us — we’ll find you a time.</p>
+          <p className="mt-4 text-sm text-muted">Prefer to talk? Call or WhatsApp us and we’ll find you a time.</p>
 
           <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-line pt-8">
             {stats.map((s) => (

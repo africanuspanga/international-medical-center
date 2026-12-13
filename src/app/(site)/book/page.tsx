@@ -8,7 +8,7 @@ import { getClinics, getDoctors, getSite } from "@/lib/cms/content";
 export const metadata: Metadata = {
   title: "Book an Appointment",
   description:
-    "Request an appointment with a specialist at International Medical Center, Dar es Salaam. Choose a clinic, doctor and preferred time — we’ll confirm by phone or WhatsApp.",
+    "Request an appointment with a specialist at International Medical Center, Dar es Salaam. Choose a clinic, doctor and preferred time and we’ll confirm by phone or WhatsApp.",
   alternates: { canonical: "/book" },
 };
 
@@ -36,7 +36,7 @@ export default async function BookPage() {
       <PageHero
         crumbs={[{ name: "Book an appointment", href: "/book" }]}
         title="Book an appointment"
-        text="Choose a clinic and a time that suits you. This takes about a minute — our team will confirm by phone or WhatsApp."
+        text="Choose a clinic and a time that suits you. It takes about a minute, and our team will confirm by phone or WhatsApp."
       >
         <p className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-navy-700">
           <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" /> Your details are only used to arrange your visit.

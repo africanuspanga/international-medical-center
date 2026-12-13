@@ -370,7 +370,7 @@ export function BookingForm({
               />
             </dl>
             <div className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-muted max-lg:hidden">
-              This is a request — our team will call or WhatsApp you to confirm. Prefer to talk?{" "}
+              This is a request. Our team will call or WhatsApp you to confirm. Prefer to talk?{" "}
               <a href={phoneHref} className="font-semibold text-navy-800 hover:underline">
                 {phone}
               </a>

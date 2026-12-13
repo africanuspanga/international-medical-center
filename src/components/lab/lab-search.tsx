@@ -88,7 +88,7 @@ export function LabSearch({ groups }: { groups: ServiceGroup[] }) {
       ) : (
         <div className="mt-6 rounded-[var(--radius-card)] border border-dashed border-line p-10 text-center">
           <p className="font-semibold text-navy-900">No tests match your search.</p>
-          <p className="mt-1 text-sm text-muted">We may still offer it — call or WhatsApp us and our lab team will check.</p>
+          <p className="mt-1 text-sm text-muted">We may still offer it. Call or WhatsApp us and our lab team will check.</p>
         </div>
       )}
     </div>

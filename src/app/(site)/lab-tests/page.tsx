@@ -25,7 +25,7 @@ export default async function LabTestsPage() {
         crumbs={[{ name: "Lab Tests", href: "/lab-tests" }]}
         eyebrow="On-site laboratory"
         title="Laboratory tests & check-up panels"
-        text={`${total} tests and panels processed on site — from routine blood counts to hormones, fertility and infection screening.`}
+        text={`${total} tests and panels processed on site, from routine blood counts to hormones, fertility and infection screening.`}
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/book?clinic=laboratory" className="btn-red min-h-12">
@@ -39,7 +39,7 @@ export default async function LabTestsPage() {
       <section className="container-x pb-8">
         <LabSearch groups={lab.serviceGroups} />
       </section>
-      <CtaBand clinic="laboratory" title="Need a check-up?" text="Book a time for your tests. Some panels need fasting — our team will let you know when they confirm." />
+      <CtaBand clinic="laboratory" title="Need a check-up?" text="Book a time for your tests. Some panels need fasting. Our team will tell you when they confirm." />
     </>
   );
 }

@@ -89,7 +89,7 @@ export const COLLECTIONS: Collection[] = [
           { name: "section", label: "Section (optional)", type: "text", help: "Groups blocks under a heading, e.g. “Haematology” on the lab page." },
           { name: "title", label: "Group title", type: "text", required: true },
           { name: "description", label: "Short description (optional)", type: "textarea", rows: 2 },
-          { name: "items", label: "Services — one per line", type: "textarea", rows: 6 },
+          { name: "items", label: "Services: one per line", type: "textarea", rows: 6 },
         ],
       },
       {
@@ -268,9 +268,9 @@ export const SETTING_GROUPS: SettingGroup[] = [
       { key: "site_email", label: "Email", placeholder: "info@…", help: "Leave empty to hide email on the website." },
       { key: "site_address", label: "Address", type: "textarea" },
       { key: "map_url", label: "Google Maps link", type: "url", placeholder: "https://maps.google.com/…" },
-      { key: "working_hours_weekday", label: "Hours — Monday to Friday", placeholder: "8:30 AM – 5:30 PM" },
-      { key: "working_hours_saturday", label: "Hours — Saturday", placeholder: "8:30 AM – 2:00 PM" },
-      { key: "working_hours_sunday", label: "Hours — Sunday", placeholder: "Closed" },
+      { key: "working_hours_weekday", label: "Hours: Monday to Friday", placeholder: "8:30 AM – 5:30 PM" },
+      { key: "working_hours_saturday", label: "Hours: Saturday", placeholder: "8:30 AM – 2:00 PM" },
+      { key: "working_hours_sunday", label: "Hours: Sunday", placeholder: "Closed" },
     ],
   },
   {
@@ -301,39 +301,39 @@ export const SETTING_GROUPS: SettingGroup[] = [
   {
     title: "Google tags",
     description:
-      "Paste your IDs and save — the tags load on every public page. Leave a field empty to switch that tag off.",
+      "Paste your IDs and save: the tags load on every public page. Leave a field empty to switch that tag off.",
     fields: [
       {
         key: "gtm_container_id",
-        label: "Google Tag Manager — Container ID (global team)",
+        label: "Google Tag Manager: Container ID (global team)",
         placeholder: "GTM-XXXXXXX",
         pattern: "^GTM-[A-Z0-9]{4,12}$",
         patternHint: "Starts with GTM- (shown at the top of Tag Manager).",
       },
       {
         key: "gtm_container_id_2",
-        label: "Google Tag Manager — Second container ID (local team)",
+        label: "Google Tag Manager: Second container ID (local team)",
         placeholder: "GTM-XXXXXXX",
         pattern: "^GTM-[A-Z0-9]{4,12}$",
         patternHint: "Starts with GTM-. Loads alongside the first container; leave empty to switch it off.",
       },
       {
         key: "ga4_measurement_id",
-        label: "Google Analytics 4 — Measurement ID",
+        label: "Google Analytics 4: Measurement ID",
         placeholder: "G-XXXXXXXXXX",
         pattern: "^G-[A-Z0-9]{4,20}$",
         patternHint: "Starts with G- (find it in GA4 → Admin → Data streams).",
       },
       {
         key: "google_ads_id",
-        label: "Google Ads — Conversion ID",
+        label: "Google Ads: Conversion ID",
         placeholder: "AW-XXXXXXXXXX",
         pattern: "^AW-[0-9]{6,15}$",
         patternHint: "Starts with AW- (Google Ads → Tools → Google tag).",
       },
       {
         key: "google_site_verification",
-        label: "Google Search Console — verification code",
+        label: "Google Search Console: verification code",
         placeholder: "abc123…",
         pattern: "^[A-Za-z0-9_-]{10,100}$",
         patternHint: "Only the content value of the HTML-tag verification method.",

@@ -8,7 +8,7 @@ export async function GET() {
   const lines = [
     `# ${site.name}`,
     "",
-    `> ${site.name} (ICM) — ${SITE_TAGLINE}. Specialist clinics and an on-site laboratory at Tropical Center, New Bagamoyo Road, Dar es Salaam, Tanzania. Appointments can be requested online at ${absoluteUrl("/book")} and are confirmed by phone or WhatsApp.`,
+    `> ${site.name} (ICM), ${SITE_TAGLINE}. Specialist clinics and an on-site laboratory at Tropical Center, New Bagamoyo Road, Dar es Salaam, Tanzania. Appointments can be requested online at ${absoluteUrl("/book")} and are confirmed by phone or WhatsApp.`,
     "",
     "## Contact",
     `- Phone / WhatsApp: ${site.phone}`,

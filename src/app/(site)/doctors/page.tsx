@@ -8,7 +8,7 @@ import { getClinics, getDoctors } from "@/lib/cms/content";
 export const metadata: Metadata = {
   title: "Our Doctors",
   description:
-    "Meet the international specialists at International Medical Center, Dar es Salaam — gynecology, dermatology, dental, orthopedics, cardiology and gastroenterology.",
+    "Meet the international specialists at International Medical Center, Dar es Salaam: gynecology, dermatology, dental, orthopedics, cardiology and gastroenterology.",
   alternates: { canonical: "/doctors" },
 };
 
