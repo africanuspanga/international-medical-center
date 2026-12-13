@@ -68,7 +68,7 @@ async function DoctorPageContent({ params }: Props) {
         eyebrow={clinic?.shortName}
         title={doctor.name}
         text={doctor.title}
-        aside={doctor.image ? <DoctorAvatar doctor={doctor} priority sizes="(min-width: 1024px) 36vw, 100vw" className="group aspect-[4/3.4] rounded-3xl border border-line lg:aspect-square lg:max-h-[30rem] lg:justify-self-end lg:w-full" /> : undefined}
+        aside={<DoctorAvatar doctor={doctor} priority sizes="(min-width: 1024px) 36vw, 100vw" className="group aspect-[4/3.4] rounded-3xl border border-line lg:aspect-square lg:max-h-[30rem] lg:justify-self-end lg:w-full" />}
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href={bookHref} className="btn-red min-h-13 px-7">
